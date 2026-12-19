@@ -13,7 +13,7 @@ const updatePaintProperty = (map, id, key, value) => {
 
 export default function PointQuery({ id }) {
   const { theme } = useThemeUI();
-  const [colorMode, setColorMode] = useColorMode();
+  const [colorMode, _setColorMode] = useColorMode();
   const { map } = useMap();
 
   const removed = useRef(false);
@@ -208,11 +208,7 @@ export default function PointQuery({ id }) {
       // dimensions: Array(3) [ "month", "lat", "lon" ]
       // tavg: Object { 1: (1) […], 2: (1) […], 3: (1) […], … }
       selector = {
-        // month: monthArray,
-        month:
-          packageName === 'topozarr' && zarrFormat === 'pyramid'
-            ? monthArray.map((m) => m - 1)
-            : monthArray,
+        month: monthArray,
       };
     } else if (rasterFormat === 'bands') {
       selector = {
@@ -221,11 +217,7 @@ export default function PointQuery({ id }) {
         // coordinates: Object { lat: (1) […], lon: (1) […], band: (4) […], … }
         // dimensions: Array(4) [ "band", "month", "lat", … ]
         // variable: Object { tmin: {…}, tavg: {…}, tmax: {…}, … }
-        // month: monthArray,
-        month:
-          packageName === 'topozarr' && zarrFormat === 'pyramid'
-            ? monthArray.map((m) => m - 1)
-            : monthArray,
+        month: monthArray,
         band: variable === 'temp' ? ['tmin', 'tavg', 'tmax'] : 'precip',
       };
     } else {
@@ -236,11 +228,7 @@ export default function PointQuery({ id }) {
       // dimensions: Array(4) [ "band", "month", "lat", … ]
       // temp: Object { min: {…}, mean: {…}, max: {…} }
       selector = {
-        // month: monthArray,
-        month:
-          packageName === 'topozarr' && zarrFormat === 'pyramid'
-            ? monthArray.map((m) => m - 1)
-            : monthArray,
+        month: monthArray,
         band: statArray, // ['min', 'mean', 'max']
       };
     }

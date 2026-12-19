@@ -1,4 +1,5 @@
 dask
+gcsfs
 icechunk
 ipython
 ipykernel
@@ -10,8 +11,9 @@ numpy
 pandas
 pre-commit
 rasterio
+rioxarray
 tqdm
-topozarr
+topozarr>=0.4.0
 virtualizarr
 xarray
 xproj

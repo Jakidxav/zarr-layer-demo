@@ -49,7 +49,8 @@ const BandRaster = ({ id, setRaster }) => {
       variable: 'variable',
       clim: clim,
       colormap: colormap,
-      selector: { band: band, month: { selected: month - 1, type: 'index' } },
+      selector: { band: band, month: month },
+      // selector: { band: band, month: { selected: month - 1, type: 'index' } },
     });
 
     map.addLayer(zarrLayer);
@@ -66,7 +67,8 @@ const BandRaster = ({ id, setRaster }) => {
     if (!map || !zarrLayerRef.current) return;
     let layer = zarrLayerRef.current;
 
-    layer.setSelector({ band: band, month: { selected: month - 1, type: 'index' } });
+    layer.setSelector({ band: band, month: month });
+    // layer.setSelector({ band: band, month: { selected: month - 1, type: 'index' } });
   }, [map, band, month]);
 
   useEffect(() => {

@@ -4,6 +4,7 @@ channels:
 - anaconda
 dependencies:
 - dask
+- gcsfs
 - icechunk
 - ipython
 - ipykernel
@@ -17,10 +18,11 @@ dependencies:
 - pre_commit
 - python>=3.14
 - rasterio
+- rioxarray
 - tqdm
 - virtualizarr
 - xarray
 - xproj
 - zarr
 - pip:
-  - topozarr
+  - topozarr>=0.4.0

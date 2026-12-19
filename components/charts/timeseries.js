@@ -8,18 +8,6 @@ import * as d3 from 'd3';
 
 import { useStore } from '../store/index';
 
-// for the topozarr pyramid data, the monthly
-// data comes back 0-indexed instead of 1-indexed
-// like the ndpyramid data and flat topozarr data does
-function standardizeMonthLabels(timeseries) {
-  if (!timeseries) return timeseries;
-  const out = {};
-  Object.values(timeseries).forEach((v, i) => {
-    out[i + 1] = v;
-  });
-  return out;
-}
-
 // Returns the object that maps month --> [value],
 // or undefined depending on the incoming raster format.
 function getFormattedTimeseries(plotData, variable, band, stat, rasterFormat) {
@@ -38,7 +26,7 @@ function getFormattedTimeseries(plotData, variable, band, stat, rasterFormat) {
       return undefined;
   }
 
-  return timeseries ? standardizeMonthLabels(timeseries) : timeseries;
+  return timeseries;
 }
 
 // provide min / max bounds to number
@@ -114,6 +102,9 @@ export default function TimeseriesChart() {
       .filter((d) => timeseries[d])
       .map((d) => [d, timeseries[d][0]])
       .map(([d, v]) => [d, clamp(v, varMin, varMax)]);
+
+    console.log(timeseries);
+    console.log(timeseriesArray);
 
     return (
       <path
